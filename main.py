@@ -31,6 +31,8 @@ def main():
         raise SystemExit(f"entry is {len(ENTRY)} characters, outside 1-200")
     if "\n" in ENTRY or ENTRY != ENTRY.strip():
         raise SystemExit("entry must be a single clean line")
+    if ENTRY[-1] not in ".!?":
+        raise SystemExit("entry must end with terminal punctuation")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
